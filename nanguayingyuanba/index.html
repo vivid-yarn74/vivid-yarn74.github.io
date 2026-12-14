@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南瓜影院_私人影院视听空间_家庭影音娱乐指南</title>
+<meta name="description" content="南瓜影院是专注私人影院与家庭影音的空间品牌，提供影音方案、片单推荐、空间设计与会员服务，让每场观影都成为沉浸式体验。">
+<meta name="keywords" content="南瓜影院,私人影院,家庭影音,观影空间,影音娱乐">
+<link rel="preconnect" href="https://picsum.photos">
+<style>
+:root{
+  --brand:#e8730f;
+  --brand-dark:#b95505;
+  --brand-soft:#fdf0e2;
+  --ink:#241c17;
+  --ink-soft:#5b4d43;
+  --line:#eadfd2;
+  --bg:#fffaf4;
+  --card:#ffffff;
+  --accent:#2f6f5e;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(120,64,10,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:92%;max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.3;letter-spacing:.5px}
+h2{font-size:clamp(1.4rem,3.2vw,2rem);margin-bottom:.6rem}
+h3{font-size:1.12rem;margin-bottom:.4rem}
+p{color:var(--ink-soft)}
+.section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:3px;
+  color:var(--brand-dark);background:var(--brand-soft);
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:.8rem;font-weight:600;
+}
+.lead{max-width:64ch;font-size:1.02rem}
+
+/* 头部 */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,250,244,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:66px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--brand-dark);display:flex;align-items:center;gap:.5rem}
+.logo::before{
+  content:"";width:26px;height:26px;border-radius:9px 9px 50% 50%;
+  background:linear-gradient(140deg,var(--brand),#f9b04a);display:inline-block;
+}
+.nav-links{display:flex;gap:1.4rem;font-size:.95rem}
+.nav-links a{color:var(--ink-soft);padding:.3rem 0;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand-dark);border-color:var(--brand)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+@media(max-width:860px){
+  .nav-links{
+    position:absolute;top:66px;left:0;right:0;
+    flex-direction:column;gap:0;background:var(--card);
+    border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    box-shadow:var(--shadow);
+  }
+  .nav-links.open{max-height:420px}
+  .nav-links a{padding:.85rem 5%;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 85% 15%,#ffe6c9 0%,transparent 55%),
+             linear-gradient(160deg,#fffaf4 0%,#fdefdc 100%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(2.2rem,6vw,4.5rem) 0}
+.hero h1{font-size:clamp(1.85rem,4.6vw,3rem);margin-bottom:1rem}
+.hero h1 span{color:var(--brand)}
+.hero p{font-size:1.05rem;margin-bottom:1.5rem}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;
+  background:linear-gradient(135deg,var(--brand),#f39432);color:#fff;
+  font-weight:600;border:none;cursor:pointer;font-size:.95rem;
+  transition:.2s;box-shadow:0 6px 18px rgba(232,115,15,.28);
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(232,115,15,.36)}
+.btn.ghost{background:transparent;color:var(--brand-dark);border:1.5px solid var(--brand);box-shadow:none}
+.btn.ghost:hover{background:var(--brand-soft)}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  position:relative;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-stats{display:flex;gap:1.8rem;margin-top:1.8rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.hero-stats span{font-size:.82rem;color:var(--ink-soft)}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.3rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g3,.g4,.g2{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:.25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#f3c99b}
+.card p{font-size:.94rem}
+.tag{
+  display:inline-block;font-size:.74rem;padding:.15rem .6rem;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-dark);margin-bottom:.6rem;font-weight:600;
+}
+
+/* 影片卡 */
+.film{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.film:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.film img{aspect-ratio:3/2;object-fit:cover;transition:transform .4s}
+.film:hover img{transform:scale(1.04)}
+.film-body{padding:1rem 1.1rem 1.2rem}
+.film-body p{font-size:.9rem;margin-top:.3rem}
+.film-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;font-size:.85rem;color:var(--ink-soft)}
+.film-meta button{
+  background:none;border:1px solid var(--line);border-radius:999px;
+  padding:.25rem .75rem;cursor:pointer;color:var(--ink-soft);transition:.2s;font-size:.82rem;
+}
+.film-meta button:hover{border-color:var(--brand);color:var(--brand-dark)}
+.film-meta button.liked{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* 筛选 */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;cursor:pointer;color:var(--ink-soft);transition:.2s;
+}
+.chip:hover{border-color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.searchbar{display:flex;gap:.6rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.searchbar input{
+  flex:1;min-width:200px;padding:.65rem 1rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);font-size:.95rem;color:var(--ink);
+}
+.searchbar input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.no-result{color:var(--ink-soft);font-style:italic;padding:1rem 0;display:none}
+
+/* 空间 */
+.space-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+@media(max-width:760px){.space-grid{grid-template-columns:1fr}}
+.space{display:grid;grid-template-columns:110px 1fr;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;transition:.25s;align-items:start}
+.space:hover{box-shadow:var(--shadow);border-color:#f3c99b}
+.space img{width:110px;height:110px;object-fit:cover;border-radius:10px}
+.space p{font-size:.9rem}
+@media(max-width:420px){.space{grid-template-columns:1fr}.space img{width:100%;height:150px}}
+
+/* 时间线 */
+.timeline{border-left:2px solid var(--line);margin-left:.6rem;padding-left:1.4rem;display:grid;gap:1.5rem}
+.tl-item{position:relative}
+.tl-item::before{
+  content:"";position:absolute;left:-1.95rem;top:.45rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand);border:2px solid var(--bg);
+}
+.tl-item time{font-size:.8rem;color:var(--brand-dark);font-weight:700;letter-spacing:1px}
+
+/* FAQ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q::after{content:"+";color:var(--brand);font-size:1.3rem;line-height:1}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem}
+.faq-a p{font-size:.94rem}
+
+/* 评论 */
+.comment-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+.comment-box textarea{
+  width:100%;min-height:80px;resize:vertical;border:1px solid var(--line);
+  border-radius:10px;padding:.7rem;font-family:inherit;font-size:.95rem;background:var(--bg);
+}
+.comment-box textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.comment-actions{display:flex;gap:.6rem;align-items:center;margin-top:.7rem;flex-wrap:wrap}
+.tip{font-size:.82rem;color:var(--accent);display:none}
+.tip.show{display:inline}
+
+/* 页脚 */
+footer{background:#221a14;color:#d8cbbf;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;margin-top:1rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.foot-grid{grid-template-columns:1fr}}
+footer a,footer p{color:#bcae a3;color:#bfb1a5;font-size:.9rem}
+footer a:hover{color:#f39432}
+.foot-bottom{border-top:1px solid #3a2e25;margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#8e8175;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.2rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#221a14;color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">南瓜影院</a>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#about">品牌理念</a>
+      <a href="#films">片单推荐</a>
+      <a href="#space">空间方案</a>
+      <a href="#news">影讯动态</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">预约体验</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">私人影院 · 家庭影音</span>
+        <h1>南瓜影院，把影院搬进<span>你的生活</span></h1>
+        <p>南瓜影院专注私人影院与家庭影音空间，从声学设计、投影选型到片单策展，为每一块屏幕找到对的观众。无论是周末的独自观影，还是三五好友的重温经典，我们相信好电影值得被认真对待。</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a href="#films" class="btn">查看本周片单</a>
+          <a href="#contact" class="btn ghost">预约到店体验</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>36</b><span>城市场景方案</span></div>
+          <div><b>1200+</b><span>家庭影音落地</span></div>
+          <div><b>4.9</b><span>会员综合评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/id/1067/800/600" alt="南瓜影院家庭影音空间实景，暖光下的观影沙发与投影幕布" loading="eager" width="800" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 品牌理念 -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <span class="eyebrow">品牌理念</span>
+      <h2>南瓜影院，为什么坚持做“小而完整”的观影</h2>
+      <p class="lead">大银幕的震撼无法替代，但一间安静、光线可控、声音准确的私人影院，能让人重新回到故事本身。南瓜影院把这件事拆成三件：看得清、听得懂、坐得住。</p>
+      <div class="grid g3" style="margin-top:1.8rem">
+        <article class="card">
+          <span class="tag">看得清</span>
+          <h3>投影与屏幕的匹配逻辑</h3>
+          <p>不是亮度越高越好。南瓜影院在方案阶段会按房间尺寸、环境光与观影距离计算有效亮度，避免过曝与暗部丢失，让画面层次自然落在幕布上。</p>
+        </article>
+        <article class="card">
+          <span class="tag">听得懂</span>
+          <h3>声学的分寸感</h3>
+          <p>对白要清楚，低频要克制。我们通过摆位与吸音处理减少驻波，让私人影院的听感接近专业影厅，而不是一味堆功率的轰鸣。</p>
+        </article>
+        <article class="card">
+          <span class="tag">坐得住</span>
+          <h3>座椅与动线的舒适度</h3>
+          <p>一场电影两小时，靠背角度、坐深与视线高度决定了体验。南瓜影院把座椅间距与视线角度纳入家庭影音的基础设计。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 片单 -->
+  <section class="section" id="films" style="background:linear-gradient(180deg,#fffaf4,#fdf3e6)">
+    <div class="wrap">
+      <span class="eyebrow">片单推荐</span>
+      <h2>南瓜影院本周片单：按场景挑片</h2>
+      <p class="lead">片单由南瓜影院策展小组每周更新，按观影场景与情绪归类，方便你在自己的家庭影音空间里做出选择。点击标签可筛选，也可以直接搜索片名。</p>
+
+      <div class="searchbar" style="margin-top:1.6rem">
+        <input type="search" id="filmSearch" placeholder="搜索片名或类型，例如：科幻、治愈、悬疑" aria-label="搜索片单">
+      </div>
+      <div class="filters" role="group" aria-label="片单标签筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="科幻">科幻</button>
+        <button class="chip" data-filter="治愈">治愈</button>
+        <button class="chip" data-filter="悬疑">悬疑</button>
+        <button class="chip" data-filter="家庭">家庭</button>
+        <button class="chip" data-filter="纪录片">纪录片</button>
+      </div>
+
+      <div class="grid g3" id="filmGrid">
+        <article class="film" data-cat="科幻">
+          <img src="https://picsum.photos/id/1050/600/400" alt="科幻片片单封面，深空星域与飞船剪影" loading="lazy" width="600" height="400">
+          <div class="film-body">
+            <h3>《远轨回声》</h3>
+            <p>适合大屏与环绕声的太空题材，低频段落考验私人影院的层次控制。</p>
+            <div class="film-meta"><span>科幻 / 142 分钟</span><button class="like" type="button">♡ 收藏 0</button></div>
+          </div>
+        </article>
+        <article class="film" data-cat="治愈">
+          <img src="https://picsum.photos/id/1024/600/400" alt="治愈系影片封面，小鹿在晨雾树林中" loading="lazy" width="600" height="400">
+          <div class="film-body">
+            <h3>《慢速列车》</h3>
+            <p>窗边光线与自然色温友好的治愈片，适合投影亮度适中的家庭影音空间。</p>
+            <div class="film-meta"><span>治愈 / 108 分钟</span><button class="like" type="button">♡ 收藏 0</button></div>
+          </div>
+        </article>
+        <article class="film" data-cat="悬疑">
+          <img src="https://picsum.photos/id/1039/600/400" alt="悬疑片封面，夜色中的城市街灯与雨雾" loading="lazy" width="600" height="400">
+          <div class="film-body">
+            <h3>《第七扇窗》</h3>
+            <p>暗部细节丰富，建议观影环境照度控制在较低水平，让悬疑氛围完整呈现。</p>
+            <div class="film-meta"><span>悬疑 / 126 分钟</span><button class="like" type="button">♡ 收藏 0</button></div>
+          </div>
+        </article>
+        <article class="film" data-cat="家庭">
+          <img src="https://picsum.photos/id/1015/600/400" alt="家庭观影片封面，山谷河流与晴朗天空" loading="lazy" width="600" height="400">
+          <div class="film-body">
+            <h3>《周末去山里》</h3>
+            <p>适合全家一起看的轻喜剧，色彩明快，对小朋友与长辈都友好。</p>
+            <div class="film-meta"><span>家庭 / 96 分钟</span><button class="like" type="button">♡ 收藏 0</button></div>
+          </div>
+        </article>
+        <article class="film" data-cat="纪录片">
+          <img src="https://picsum.photos/id/1016/600/400" alt="纪录片封面，高山云海与日照金光" loading="lazy" width="600" height="400">
+          <div class="film-body">
+            <h3>《山的褶皱》</h3>
+            <p>自然纪录片，画面纹理细腻，是检验投影解析力与色彩还原的好素材。</p>
+            <div class="film-meta"><span>纪录片 / 88 分钟</span><button class="like" type="button">♡ 收藏 0</button></div>
+          </div>
+        </article>
+        <article class="film" data-cat="科幻">
+          <img src="https://picsum.photos/id/1035/600/400" alt="科幻片封面，极光下的雪原与孤独灯光" loading="lazy" width="600" height="400">
+          <div class="film-body">
+            <h3>《极夜协议》</h3>
+            <p>冷色调画面与密集配乐，适合在做过声学处理的南瓜影院空间中观看。</p>
+            <div class="film-meta"><span>科幻 / 134 分钟</span><button class="like" type="button">♡ 收藏 0</button></div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的片单，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- 空间方案 -->
+  <section class="section" id="space">
+    <div class="wrap">
+      <span class="eyebrow">空间方案</span>
+      <h2>南瓜影院的空间方案：不同房间，不同解法</h2>
+      <p class="lead">房间形状、采光和预算决定了影音方案的方向。南瓜影院按常见户型整理了四类落地思路，供你在规划前参考。</p>
+      <div class="space-grid" style="margin-top:1.6rem">
+        <article class="space">
+          <img src="https://picsum.photos/id/1084/300/300" alt="小户型客厅影音方案示意，紧凑的沙发与壁挂幕布" loading="lazy" width="300" height="300">
+          <div>
+            <h3>紧凑客厅：一台机器的效率</h3>
+            <p>约 18 至 25 平方米的客厅，优先考虑超短焦投影与抗光幕组合，白天可用、夜间沉浸，布线尽量走隐蔽路径，减少对日常起居的影响。</p>
+          </div>
+        </article>
+        <article class="space">
+          <img src="https://picsum.photos/id/1070/300/300" alt="独立影音室方案示意，深色墙面与专业座椅排列" loading="lazy" width="300" height="300">
+          <div>
+            <h3>独立影音室：声学先行</h3>
+            <p>预算充足时，先做声学再谈器材。南瓜影院建议先确定幕布尺寸与座位数，再反推音箱摆位，避免后期反复返工。</p>
+          </div>
+        </article>
+        <article class="space">
+          <img src="https://picsum.photos/id/1060/300/300" alt="卧室轻影院方案示意，投影仪置于床头柜上方" loading="lazy" width="300" height="300">
+          <div>
+            <h3>卧室轻影院：安静的夜场</h3>
+            <p>卧室方案重在低噪与柔光。选用低风噪设备与可调亮度模式，让深夜观影不打扰家人，也让屏幕光不刺眼。</p>
+          </div>
+        </article>
+        <article class="space">
+          <img src="https://picsum.photos/id/1055/300/300" alt="小院与露台户外影院方案示意，夜晚幕布与灯光" loading="lazy" width="300" height="300">
+          <div>
+            <h3>露台与院子：季节限定</h3>
+            <p>户外观影的关键是抗光与防潮。南瓜影院会按使用季节给出可收纳方案，让家庭影音空间延伸到院子里，成为夏夜的社交场景。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影讯动态 -->
+  <section class="section" id="news" style="background:linear-gradient(180deg,#fdf3e6,#fffaf4)">
+    <div class="wrap">
+      <span class="eyebrow">影讯动态</span>
+      <h2>南瓜影院影讯：片单之外的那些事</h2>
+      <p class="lead">我们把行业动向、设备观察与观众反馈整理成短讯，帮助你在家庭影音这件事上少走弯路。</p>
+      <div class="timeline" style="margin-top:1.6rem">
+        <div class="tl-item">
+          <time>2026 年 11 月</time>
+          <h3>家庭影音进入“轻布线”阶段</h3>
+          <p>越来越多用户选择无线回传与超短焦组合，南瓜影院的方案组同步调整了客厅推荐的布线思路，把美观与可维护性放在更前面。</p>
+        </div>
+        <div class="tl-item">
+          <time>2026 年 10 月</time>
+          <h3>经典重映带动“重温片单”需求</h3>
+          <p>近期多部经典影片重映，许多会员回到私人影院重温旧作。南瓜影院上线了按年代检索的片单，方便一次补齐同一位导演的作品。</p>
+        </div>
+        <div class="tl-item">
+          <time>2026 年 9 月</time>
+          <h3>声学校准服务覆盖更多城市</h3>
+          <p>南瓜影院把上门声学校准扩展到更多城市，从摆位、延时到电平逐项调整，让器材潜力被完整释放，而不是停留在开箱状态。</p>
+        </div>
+        <div class="tl-item">
+          <time>2026 年 8 月</time>
+          <h3>夏季户外观影活动结束</h3>
+          <p>今年的露台与院子观影活动累计举办二十余场，片单覆盖家庭喜剧与自然纪录片，也为明年的户外方案收集了大量真实反馈。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">常见问题</span>
+      <h2>关于南瓜影院的常见问题</h2>
+      <div style="margin-top:1.4rem">
+        <div class="faq-item">
+          <button class="faq-q" type="button">小客厅也能做家庭影音吗？</button>
+          <div class="faq-a"><p>可以。南瓜影院在小空间里通常采用超短焦投影加抗光幕，配合紧凑型音响，把设备对日常空间的影响降到最低。关键是提前量好投射距离与幕布尺寸。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">私人影院的声学处理一定要做吗？</button>
+          <div class="faq-a"><p>不一定全做，但要按房间情况选择。硬墙与玻璃多的房间容易产生反射，南瓜影院会先做一次听感评估，再决定吸音与扩散的比例。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">片单多久更新一次？</button>
+          <div class="faq-a"><p>南瓜影院片单每周更新一次，按场景与情绪分类，也会结合近期影讯补充专题，方便会员在家庭影音空间里快速做出选择。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">可以在线预约到店体验吗？</button>
+          <div class="faq-a"><p>可以。填写预约信息后，工作人员会联系确认时间，体验内容包含不同亮度的画面演示与一段对白测试片段，便于判断空间方案是否合适。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动 + 预约 -->
+  <section class="section" id="contact" style="background:linear-gradient(180deg,#fffaf4,#fbe9d4)">
+    <div class="wrap">
+      <span class="eyebrow">预约体验</span>
+      <h2>聊聊你的观影空间</h2>
+      <div class="grid g2" style="margin-top:1.4rem;align-items:start">
+        <div class="comment-box">
+          <h3>留下你的想法</h3>
+          <p style="font-size:.92rem;margin-bottom:.8rem">写下你想要的观影场景，我们会整理成方案建议。也可以先说说喜欢的片子。</p>
+          <label for="msg" style="font-size:.85rem;color:var(--ink-soft)">你的留言</label>
+          <textarea id="msg" placeholder="例如：客厅 22 平方米，想看有质感的科幻片，希望白天也能用"></textarea>
+          <div class="comment-actions">
+            <button class="btn" id="submitMsg" type="button">提交留言</button>
+            <button class="btn ghost" id="copyLink" type="button">复制本页链接</button>
+            <span class="tip" id="msgTip">已收到，感谢你的分享。</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>到店体验包含</h3>
+          <p>依次体验不同亮度模式下的画面表现，听一段以对白为主的片段，再感受一段低频充足的段落，最后聊聊你家里的房间条件。</p>
+          <h3 style="margin-top:1.1rem">开放时间</h3>
+          <p>周二至周日 12:00 至 21:00，周一设备维护。建议提前两天预约，避免与团体观影冲突。</p>
+          <h3 style="margin-top:1.1rem">地址与联系</h3>
+          <p>南瓜影院体验空间位于城市文化街区，具体地址与联系方式会在预约确认时一并发送。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>南瓜影院</h3>
+        <p>专注私人影院与家庭影音空间，用克制的设计和准确的调校，让每场观影都值得。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <p><a href="#about">品牌理念</a></p>
+        <p><a href="#films">片单推荐</a></p>
+        <p><a href="#space">空间方案</a></p>
+      </div>
+      <div>
+        <h3>内容</h3>
+        <p><a href="#news">影讯动态</a></p>
+        <p><a href="#faq">常见问题</a></p>
+        <p><a href="#contact">预约体验</a></p>
+      </div>
+      <div>
+        <h3>服务承诺</h3>
+        <p>方案透明 · 明码标价</p>
+        <p>上门校准 · 售后响应</p>
+        <p>片单策展 · 会员更新</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 南瓜影院 · 保留所有权利</span>
+      <span>私人影院 · 家庭影音 · 观影空间</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// 移动端导航
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+  const open=navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',open);
+  menuBtn.textContent=open?'✕':'☰';
+});
+navLinks.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.textContent='☰';
+  });
+});
+
+// Toast
+const toast=document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  toast.textContent=msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+}
+
+// 片单筛选
+const chips=document.querySelectorAll('.chip');
+const films=[...document.querySelectorAll('#filmGrid .film')];
+const noResult=document.getElementById('noResult');
+let activeFilter='all';
+
+function applyFilter(){
+  const q=document.getElementById('filmSearch').value.trim().toLowerCase();
+  let count=0;
+  films.forEach(f=>{
+    const cat=f.getAttribute('data-cat');
+    const text=f.textContent.toLowerCase();
+    const okCat=activeFilter==='all'||cat===activeFilter;
+    const okText=!q||text.includes(q)||cat.toLowerCase().includes(q);
+    const show=okCat&&okText;
+    f.style.display=show?'flex':'none';
+    if(show) count++;
+  });
+  noResult.style.display=count?'none':'block';
+}
+chips.forEach(c=>{
+  c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    activeFilter=c.getAttribute('data-filter');
+    applyFilter();
+  });
+});
+document.getElementById('filmSearch').addEventListener('input',applyFilter);
+
+// 收藏点赞
+document.querySelectorAll('.like').forEach(btn=>{
+  let n=0;
+  btn.addEventListener('click',()=>{
+    if(btn.classList.contains('liked')){
+      btn.classList.remove('liked');
+      n=Math.max(0,n-1);
+      btn.textContent='♡ 收藏 '+n;
+    }else{
+      btn.classList.add('liked');
+      n++;
+      btn.textContent='♥ 已收藏 '+n;
+      showToast('已加入片单收藏');
+    }
+  });
+});
+
+// FAQ 折叠
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q');
+  q.addEventListener('click',()=>{
+    item.classList.toggle('open');
+  });
+});
+
+// 留言提交
+const submitMsg=document.getElementById('submitMsg');
+const msgTip=document.getElementById('msgTip');
+submitMsg.addEventListener('click',()=>{
+  const v=document.getElementById('msg').value.trim();
+  if(!v){
+    showToast('请先写下你的观影需求');
+    return;
+  }
+  document.getElementById('msg').value='';
+  msgTip.classList.add('show');
+  showToast('留言已提交，感谢你的分享');
+  setTimeout(()=>msgTip.classList.remove('show'),4000);
+});
+
+// 复制链接
+document.getElementById('copyLink').addEventListener('click',async()=>{
+  const url=location.href;
+  try{
+    await navigator.clipboard.writeText(url);
+    showToast('链接已复制到剪贴板');
+  }catch(e){
+    const tmp=document.createElement('textarea');
+    tmp.value=url;document.body.appendChild(tmp);tmp.select();
+    try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+    catch(err){showToast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(tmp);
+  }
+});
+
+// 回到顶部
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  toTop.classList.toggle('show',window.scrollY>420);
+},{passive:true});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"南瓜影院",
+  "description":"南瓜影院是专注私人影院与家庭影音的空间品牌，提供影音方案、片单推荐、空间设计与会员服务。",
+  "url":"https://www.example-nangua-cinema.com",
+  "slogan":"把影院搬进你的生活",
+  "areaServed":"中国",
+  "knowsAbout":["私人影院","家庭影音","观影空间","片单推荐"],
+  "aggregateRating":{
+    "@type":"AggregateRating",
+    "ratingValue":"4.9",
+    "reviewCount":"1200"
+  }
+}
+</script>
+</body>
+</html>
